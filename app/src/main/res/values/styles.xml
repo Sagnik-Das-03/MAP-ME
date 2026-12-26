@@ -1,0 +1,10 @@
+<resources>
+    <style name="ActionBar.MapME" parent="Widget.MaterialComponents.ActionBar.Solid">
+        <item name="background">@color/page</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Dialog.MapME" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+    </style>
+</resources>

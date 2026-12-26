@@ -9,6 +9,8 @@
     <color name="white">#F8F3F3</color>
     <color name="background">#0F1719</color>
 
-    <color name="card">#E2F1EF</color>
+    <color name="card">#FFFFFF</color>
     <color name="accent">#0B7A75</color>
+    <color name="page">#F3F8F7</color>
+    <color name="accent_soft">#DDF1EE</color>
 </resources>
