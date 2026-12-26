@@ -7,7 +7,6 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 
-import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.OnMapReadyCallback
 import com.google.android.gms.maps.SupportMapFragment
@@ -16,7 +15,6 @@ import com.google.android.gms.maps.model.MarkerOptions
 import com.example.mapme.databinding.ActivityDisplayMapBinding
 import com.example.mapme.model.UserMap
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
-import com.google.android.gms.maps.model.LatLngBounds
 
 private const val TAG = "DisplayMapActivity"
 class DisplayMapActivity : AppCompatActivity(), OnMapReadyCallback {
@@ -85,12 +83,8 @@ class DisplayMapActivity : AppCompatActivity(), OnMapReadyCallback {
 
         Log.i(TAG, "user map to render : ${userMap.title}")
 
-        val boundsBuilder = LatLngBounds.builder()
         for(place in userMap.places) {
             val latLng = place?.let { LatLng(it.latitude,place.longitude) }
-            if (latLng != null) {
-                boundsBuilder.include(latLng)
-            }
             latLng?.let { MarkerOptions().position(it)
                 .title(place.title)
                 .snippet(place.description)
@@ -100,7 +94,8 @@ class DisplayMapActivity : AppCompatActivity(), OnMapReadyCallback {
                 .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_CYAN)) }
                 ?.let { mMap.addMarker(it) }
         }
-        mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(boundsBuilder.build(),1000,1000,20))
+        val screen = resources.configuration
+        mMap.showPlaces(userMap, screen.screenWidthDp * 0.65f, screen.screenHeightDp * 0.6f)
 
     }
 }

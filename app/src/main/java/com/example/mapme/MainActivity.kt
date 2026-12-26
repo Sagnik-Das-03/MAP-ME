@@ -7,6 +7,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.View
 import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
@@ -17,7 +18,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.blogspot.atifsoftwares.animatoolib.Animatoo
 import com.example.mapme.model.UserMap
-import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.gms.maps.MapsInitializer
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import java.io.*
 
 const val EXTRA_USER_MAP = "EXTRA_USER_MAP"
@@ -26,7 +28,8 @@ private const val TAG = "MainActivity"
 private const val FILENAME = "UserMaps.data"
 class MainActivity : AppCompatActivity() {
     private lateinit var rvMaps: RecyclerView
-    private lateinit var fabCreateMap: FloatingActionButton
+    private lateinit var fabCreateMap: ExtendedFloatingActionButton
+    private lateinit var emptyState: View
     private lateinit var activityResultLauncher: ActivityResultLauncher<Intent>
     private lateinit var userMaps: MutableList<UserMap>
     private lateinit var mapsAdapter: MapsAdapter
@@ -34,11 +37,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        MapsInitializer.initialize(this)
         setContentView(R.layout.activity_main)
 
         // View binding
         rvMaps = findViewById(R.id.rvMaps)
         fabCreateMap = findViewById(R.id.fabCreateMap)
+        emptyState = findViewById(R.id.emptyState)
 
 
         userMaps =deserializeUserMaps(this).toMutableList()
@@ -61,14 +66,14 @@ class MainActivity : AppCompatActivity() {
                 val dialog =
                     AlertDialog.Builder(this@MainActivity)
                         .setTitle("Delete this map?")
-                        .setMessage("Are you sure you want to delete this map?")
+                        .setMessage("\"${userMaps[position].title}\" and its places will be removed.")
                         .setNegativeButton("Cancel", null)
-                        .setPositiveButton("OK", null)
+                        .setPositiveButton("Delete", null)
                         .show()
                 dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
                     userMaps.removeAt(position)
                     mapsAdapter.notifyItemRemoved(position)
-                    mapsAdapter.notifyItemRangeChanged(position, mapsAdapter.itemCount)
+                    showEmptyState()
                     serializeUserMaps(this@MainActivity, userMaps)
                     dialog.dismiss()
                 }
@@ -76,6 +81,7 @@ class MainActivity : AppCompatActivity() {
 
         })
         rvMaps.adapter = mapsAdapter
+        showEmptyState()
 
         fabCreateMap.setOnClickListener {
             Log.i(TAG, "Tap on fab")
@@ -92,10 +98,15 @@ class MainActivity : AppCompatActivity() {
                     Log.i(TAG,"onActivityResult with new map title -> ${userMap.title}")
                     userMaps.add(userMap)
                     mapsAdapter.notifyItemInserted(userMaps.size-1)
+                    showEmptyState()
                     serializeUserMaps(this, userMaps)
                 }
 
             }
+    }
+
+    private fun showEmptyState() {
+        emptyState.visibility = if (userMaps.isEmpty()) View.VISIBLE else View.GONE
     }
 
     private fun openSecondActivityForResult(title: String) {
@@ -127,17 +138,17 @@ class MainActivity : AppCompatActivity() {
     private fun showAlertDialog() {
         val mapFormView = LayoutInflater.from(this).inflate(R.layout.dialog_create_map, null)
         val dialog = AlertDialog.Builder(this)
-            .setTitle("Map Title")
+            .setTitle(R.string.new_map)
             .setView(mapFormView)
             .setNegativeButton("Cancel",null)
-            .setPositiveButton("Ok",null)
+            .setPositiveButton("Create",null)
             .show()
         dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener{
             val title = mapFormView.findViewById<EditText>(R.id.etMapTitle).text.toString()
 
             // Exception case for empty title and description
             if(title.trim().isEmpty() ){
-                Toast.makeText(this, "Place must have non-empty title and description", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, R.string.empty_name, Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
             //Navigate to CreateMapActivity

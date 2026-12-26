@@ -9,7 +9,14 @@
     <string name="hybrid_map">Hybrid Map</string>
     <string name="satellite_map">Satellite Map</string>
     <string name="terrain_map">Terrain Map</string>
-    <string name="mapSize">Number of Markers on Map</string>
     <string name="seach">Search</string>
     <string name="app_name">MAP-ME</string>
+    <string name="new_map">New map</string>
+    <string name="empty_title">No maps yet</string>
+    <string name="empty_text">Create a map and drop pins on the places you love</string>
+    <string name="empty_name">Give your map a title</string>
+    <plurals name="places">
+        <item quantity="one">%d place</item>
+        <item quantity="other">%d places</item>
+    </plurals>
 </resources>

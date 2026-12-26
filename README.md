@@ -1,90 +1,48 @@
+<img src="screenshots/icon.webp" width="96" alt="App icon" />
+
 # MAP-ME
 
-## *Sagnik Das*
+An Android app for keeping maps of the places you love, written in Kotlin with the Google Maps SDK.
 
-**MAP ME** displays a list of maps, each of which show user-defined markers with a title, description, and location. The user can also create a new map and delete it.
+[Watch the demo](https://youtu.be/NjA_heloCZ4) (recorded before the redesign)
 
-Time spent: **72** hours spent in total
+## Screenshots
 
-## Functionality
-
-The following **required** functionality is completed:
-
-* [x] The list of map titles is displayed.
-* [x] After tapping on a map title, the associated markers in the map are shown.
-* [x] The user is able to create a new map.
-* [x] The user is able to delete the existing maps.
-
-The following **additional functionalities** are also implemented:
-
-* [x] When a map marker is created, the pin is animated, also the marker can be deleted
-* [x] The map marker is customized
-* [x] The numbers of user-defined makers on the map is shown below the maps
-* [x] Added transition animations between activities using animatoo library
-* [x] Added various map types like Terrain map, Satellite maps and Hybrid maps on both Create Map and Display Map Screen
-* [x] Stores all the created maps in a local file
-
-
-## Video Walk Through
-
-Here's a walk through of implemented user stories:
-
-<p float="middle">
-    <img src='https://github.com/Sagnik-Das-03/mapMe/blob/master/mapme_homescreen.png' title='mainscreen' width='300' alt='Home Screen' />
-    <img src='https://github.com/Sagnik-Das-03/mapMe/blob/master/mapme.gif' title='Walk Through' width='240' alt='Video Walkthrough' />
- </p>
-
-GIF created with [LiceCap](http://www.cockos.com/licecap/).
+<p>
+  <img src="screenshots/1.webp" width="200" alt="List of maps with previews" />
+  <img src="screenshots/2.webp" width="200" alt="A map with three places" />
+  <img src="screenshots/3.webp" width="200" alt="Adding a place" />
+  <img src="screenshots/4.webp" width="200" alt="Hybrid map" />
+</p>
 
 ## Features
-* Pure Kotlin
-* Multi Screen
-* Used Animatoo library
 
-### Method 1:
-* [x] Download Android Studio 
+- Create as many maps as you like, each with its own places
+- Long press the map to add a place with a title and description
+- A preview of every map in the list
+- Normal, hybrid, satellite and terrain views
+- Tap a place's label to remove it while you are making a map
+- Long press a map in the list to delete it
+- Maps are stored on your phone
+- Light and dark mode
 
-* [x] Click the icon to download
- 
-<p align="left">
-   <a href='https://developer.android.com/studio?gclid=Cj0KCQjwqoibBhDUARIsAH2OpWi2VQ6w50tP7G8OeiMmIt9gK13cN1et0AU5tZ1O2KnjsOxrTWpP0aAr7TEALw_wcB&gclsrc=aw.ds'><img         width="150" src='https://github.com/Sagnik-Das-03/TIPPER/blob/master/studioicon.jpeg' /></a>
-</p>
- 
-* [x] Set up Android Studio
+## Built with
 
-* [x] Download the project zip file 
-<a href='https://github.com/Sagnik-Das-03/MAP-ME/archive/refs/heads/master.zip'>Click here to Download Zip</a>
-* [x] Extract it and open in android studio
-* [x] Get your Google Maps Api Key from 
-<a href = 'https://developers.google.com/maps/documentation/android-sdk/get-api-key'>Click here to get the Google Maps Api Key</a>
- * [x]  To get one, follow the directions on the above link :
-        Once you have your API key (it starts with "AIza"), define a new property in your
-             project's local.properties file (e.g. MAPS_API_KEY=Aiza...), and replace the
-             "YOUR_API_KEY" string in this file with "${MAPS_API_KEY}".
-    Add this ${MAPS_API_KEY} in the <meta-data> tag of androidManifest file like below image
-    <p float="middle">
-    <img src='https://github.com/Sagnik-Das-03/MAP-ME/blob/master/manifest.png' title='mainscreen' width='300' alt='home screen' />
- </p>
+- Kotlin and Material Components
+- Google Maps SDK, with lite mode for the previews
+- Google Play services for location
+- [Animatoo](https://github.com/AtifSayings/Animatoo) for screen transitions
 
-* [x] Run the app from android studio 
+## Run it
 
+1. Clone the repo and open it in Android Studio.
+2. Get a [Google Maps API key](https://developers.google.com/maps/documentation/android-sdk/get-api-key) and add it to `local.properties`:
 
-### Method 2:
-* [x] Download the apk(Note: that Apk might not be up to date)
-<a href='https://drive.google.com/file/d/1HDV2Jns4relVrfeENLpdd_2_-3VjVPsW/view?usp=share_link'>Click here to Download Apk</a>
-* [x] Install the apk on your android device
-* [x] Open the app 
-    
- ## Some TestCases with Inputs
-<p float="middle">
-    <img src='https://github.com/Sagnik-Das-03/MAP-ME/blob/master/mapCase%20(1).jpg' title='input 1' width='200' alt='input 1' />
-    <img src='https://github.com/Sagnik-Das-03/MAP-ME/blob/master/mapCase%20(2).jpg' title='input 2' width='200' alt='input 2' />
-    <img src='https://github.com/Sagnik-Das-03/MAP-ME/blob/master/mapCase%20(3).jpg' title='input 3' width='200' alt='input 3' />
-    <img src='https://github.com/Sagnik-Das-03/MAP-ME/blob/master/mapCase%20(4).jpg' title='input 4' width='200' alt='input 4' />
-    <img src='https://github.com/Sagnik-Das-03/MAP-ME/blob/master/mapCase%20(5).jpg' title='input 5' width='200' alt='input 5' />
-    <img src='https://github.com/Sagnik-Das-03/MAP-ME/blob/master/mapCase%20(6).jpg' title='input 6' width='200' alt='input 6' />
-    <img src='https://github.com/Sagnik-Das-03/MAP-ME/blob/master/mapCase%20(7).jpg' title='input 7' width='200' alt='input 7' />
- </p>
+   ```properties
+   MAPS_API_KEY=your_key
+   ```
+
+3. Run it on a phone or emulator with Android 6.0 or newer and Google Play services.
 
 ## License
 
